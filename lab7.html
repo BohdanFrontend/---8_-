@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Табуляція функцій a і b</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        table {
+            border: 1px solid black;
+            border-collapse: collapse;
+            width: 400px;
+            margin-top: 10px;
+            margin-bottom: 30px;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Результати обчислень</h2>
+
+    <h3>Таблиця значень b[x,y,z]</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>x</th>
+                <th>y</th>
+                <th>b[x,y,z]</th>
+            </tr>
+        </thead>
+        <tbody id="b-table-body">
+            </tbody>
+    </table>
+
+    <h3>Таблиця значень a[x,y,z,b]</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>x</th>
+                <th>y</th>
+                <th>a[x,y,z,b]</th>
+            </tr>
+        </thead>
+        <tbody id="a-table-body">
+            </tbody>
+    </table>
+
+
+    <script>
+        // --- 1. Вхідні параметри з вашого завдання ---
+        var x_start = -1;
+        var x_end = 1;
+        var x_step = 0.2;
+        
+        var y_start = -2;
+        var y_end = 2;
+        var y_step = 0.2;
+        
+        var z = 1.32;
+
+        // --- 2. Функція для обчислення b[x,y,z] ---
+        function calculateB(x, y, z) {
+            // #############################################################
+            // !!! ВАЖЛИВО: ВСТАВТЕ ВАШУ ФОРМУЛУ ДЛЯ 'b' ТУТ !!!
+            // 
+            // Приклад (ЗАМІНІТЬ ЦЕ ВАШОЮ ФОРМУЛОЮ): 
+            // var b = x + y - z; 
+            //
+            // Я тимчасово поставлю 0, щоб код працював:
+            var b = 0; 
+            //
+            // #############################################################
+            return b;
+        }
+
+        // --- 3. Функція для обчислення a[x,y,z,b] ---
+        // Формула: a = ( (2/3) * ln( | (y - sqrt(x^2 - b)) * (y - x^2) / (z + 4y^2) | ) )
+        function calculateA(x, y, z, b) {
+            var term_sqrt = x * x - b;
+            var denominator = z + 4 * y * y;
+
+            // Обробка помилок
+            if (term_sqrt < 0) {
+                return "Помилка (sqrt<0)";
+            }
+            if (denominator === 0) {
+                return "Помилка (діл 0)";
+            }
+
+            var sqrt_val = Math.sqrt(term_sqrt);
+            var numerator = (y - sqrt_val) * (y - x * x);
+            var inner_val = numerator / denominator;
+
+            if (inner_val === 0) {
+                return "Помилка (ln 0)";
+            }
+
+            // Обчислення основного виразу
+            var a = (2 / 3) * Math.log(Math.abs(inner_val));
+            
+            // Перевірка на NaN (Not a Number)
+            if (isNaN(a)) {
+                return "Помилка (NaN)";
+            }
+
+            return a;
+        }
+
+        // --- 4. Отримання тіл таблиць ---
+        var b_table_body = document.getElementById("b-table-body");
+        var a_table_body = document.getElementById("a-table-body");
+
+        // --- 5. Головний цикл для табуляції ---
+        // Використовуємо Math.round для уникнення проблем з точністю
+        for (var y = y_start; y <= y_end; y = Math.round((y + y_step) * 10) / 10) {
+            for (var x = x_start; x <= x_end; x = Math.round((x + x_step) * 10) / 10) {
+                
+                // Обчислюємо b
+                var b_val = calculateB(x, y, z);
+                
+                // Обчислюємо a
+                var a_val = calculateA(x, y, z, b_val);
+
+                // --- Заповнення таблиці b ---
+                var rowB = b_table_body.insertRow();
+                rowB.insertCell(0).innerText = x.toFixed(1);
+                rowB.insertCell(1).innerText = y.toFixed(1);
+                // Перевіряємо, чи 'b' - це число, чи текст помилки
+                if (typeof b_val === 'number') {
+                    rowB.insertCell(2).innerText = b_val.toFixed(4);
+                } else {
+                    rowB.insertCell(2).innerText = b_val;
+                }
+
+                // --- Заповнення таблиці a ---
+                var rowA = a_table_body.insertRow();
+                rowA.insertCell(0).innerText = x.toFixed(1);
+                rowA.insertCell(1).innerText = y.toFixed(1);
+                // Перевіряємо, чи 'a' - це число, чи текст помилки
+                if (typeof a_val === 'number') {
+                    rowA.insertCell(2).innerText = a_val.toFixed(4);
+                } else {
+                    rowA.insertCell(2).innerText = a_val;
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
